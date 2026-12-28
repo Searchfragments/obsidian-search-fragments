@@ -9,16 +9,10 @@ This plugin checks the active note, or Markdown notes changed since the last che
 1. Open **Settings → Community plugins**.
 2. Browse for **Search Fragments**, then install and enable it.
 
-Until the community listing is published, install from a GitHub release:
-
-1. Download `main.js`, `manifest.json`, and `styles.css` from the latest [release](https://github.com/Searchfragments/obsidian-search-fragments/releases).
-2. Copy them into `<vault>/.obsidian/plugins/search-fragments/`.
-3. Reload Obsidian and enable **Search Fragments** under Community plugins.
-
 ## Commands
 
 - **Check this note** — checks the active Markdown file and inserts or updates a `<!-- search-fragments:start -->` … `<!-- search-fragments:end -->` verdict block at the bottom of the note.
-- **Check changed notes** — checks Markdown notes modified since the last check. The last-check time is stored in the plugin `data.json`. The batch is capped by **Max notes per batch** (default 10). Notes over 100,000 characters are skipped, and a notice says so.
+- **Check changed notes** — lists vault Markdown files (`vault.getMarkdownFiles`) to find notes modified since the last check. Only changed notes are sent to `searchfragments.com`, up to the configured batch cap. The last-check time is stored in the plugin `data.json`. The batch is capped by **Max notes per batch** (default 10). Notes over 100,000 characters are skipped, and a notice says so.
 
 Each checked point is tagged `#search-fragments` plus `#found`, `#leads`, `#contradicted`, `#not-reachable`, or `#not-checked`, and lists original web source URLs.
 
@@ -39,6 +33,8 @@ The check then stops.
 ## Privacy
 
 Note text is sent to `searchfragments.com` for checking; document text is not stored in the logs. This plugin includes no tracking or analytics.
+
+**Check changed notes** lists vault files with `vault.getMarkdownFiles` to find notes changed since the last check. Only changed notes are sent, up to the batch cap.
 
 ## Support
 

@@ -1,11 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { loadSrc } from './compile.mjs'
-import { initOk, jsonResponse, recorder, scanResult, toolOk } from './helpers.mjs'
+import { fetchTransport, initOk, jsonResponse, recorder, scanResult, toolOk } from './helpers.mjs'
 
 const { LimitError, createMcpClient, isLimitSignal } = await loadSrc('mcp')
 const { CLIENT_NAME, PROTOCOL_VERSION, USER_AGENT, VERSION } = await loadSrc('constants')
-const { fetchTransport } = await loadSrc('http')
 
 test('initialize sends clientInfo, User-Agent, and echoes Mcp-Session-Id', async () => {
   const { calls, fetchImpl } = recorder(({ body }) => {

@@ -14,6 +14,7 @@ import {
 import { formatVerdictBlock, stripVerdictBlock, upsertVerdictBlock } from './format'
 import { headerValue, type HttpTransport } from './http'
 import { LimitError, createMcpClient } from './mcp'
+import { asNumber, asString, errorMessage, isRecord } from './parse'
 import {
   DEFAULT_SETTINGS,
   SearchFragmentsSettingTab,
@@ -55,9 +56,14 @@ export default class SearchFragmentsPlugin extends Plugin {
   }
 
   async loadSettings() {
-    this.settings = Object.assign({}, DEFAULT_SETTINGS, (await this.loadData()) as Partial<SearchFragmentsSettings>)
-    this.settings.maxNotes = clampMaxNotes(this.settings.maxNotes)
-    this.settings.endpoint = this.settings.endpoint || DEFAULT_ENDPOINT
+    const loaded: unknown = await this.loadData()
+    const data = isRecord(loaded) ? loaded : {}
+    this.settings = {
+      apiKey: asString(data.apiKey) ?? DEFAULT_SETTINGS.apiKey,
+      endpoint: asString(data.endpoint) || DEFAULT_ENDPOINT,
+      maxNotes: clampMaxNotes(data.maxNotes ?? DEFAULT_SETTINGS.maxNotes),
+      lastCheckAt: asNumber(data.lastCheckAt) ?? DEFAULT_SETTINGS.lastCheckAt,
+    }
   }
 
   async saveSettings() {
@@ -81,8 +87,8 @@ export default class SearchFragmentsPlugin extends Plugin {
             return headerValue(res.headers, name)
           },
         },
-        async text() {
-          return res.text
+        text() {
+          return Promise.resolve(res.text)
         },
       }
     }
@@ -197,11 +203,11 @@ export default class SearchFragmentsPlugin extends Plugin {
   }
 
   private handleCheckError(err: unknown) {
-    if (err instanceof LimitError || (err as { isLimit?: boolean })?.isLimit) {
+    if (err instanceof LimitError) {
       new Notice(LIMIT_NOTICE)
       return
     }
-    const message = err instanceof Error ? err.message : String(err)
+    const message = errorMessage(err)
     new Notice(message || 'Search Fragments could not finish the check.')
   }
 }

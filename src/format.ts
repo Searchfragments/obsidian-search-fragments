@@ -74,5 +74,5 @@ function oneLine(t: string): string {
 }
 
 function escapeLink(t: string): string {
-  return String(t).replace(/([\[\]])/g, '\\$1')
+  return String(t).replace(/([[\]])/g, '\\$1')
 }

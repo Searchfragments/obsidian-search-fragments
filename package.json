@@ -1,6 +1,6 @@
 {
   "name": "obsidian-search-fragments",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check notes and changed notes with Search Fragments: Found, Leads, Contradicted, or Not reachable.",
   "main": "main.js",
   "type": "module",
@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "node esbuild.config.mjs",
     "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "lint": "eslint . --max-warnings 0",
     "test": "node --test"
   },
   "keywords": [
@@ -16,8 +17,13 @@
   ],
   "devDependencies": {
     "@types/node": "^22.15.17",
+    "@typescript-eslint/eslint-plugin": "^8.78.0",
+    "@typescript-eslint/parser": "^8.78.0",
     "esbuild": "0.25.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-obsidianmd": "^0.6.0",
     "obsidian": "latest",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.78.0"
   }
 }
