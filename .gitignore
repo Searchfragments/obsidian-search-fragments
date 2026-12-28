@@ -1,0 +1,24 @@
+# vscode
+.vscode
+
+# Intellij
+*.iml
+.idea
+
+# npm
+node_modules
+
+# Compiled plugin bundle is attached to GitHub releases.
+main.js
+
+# Sourcemaps
+*.map
+
+# Test compile output
+dist-test
+
+# obsidian
+data.json
+
+# macOS
+.DS_Store
