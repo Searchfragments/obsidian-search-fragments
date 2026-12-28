@@ -1,0 +1,10 @@
+{
+  "id": "search-fragments",
+  "name": "Search Fragments",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Check notes and changed notes with Search Fragments: Found, Leads, Contradicted, or Not reachable, with web sources.",
+  "author": "Search Fragments",
+  "authorUrl": "https://searchfragments.com",
+  "isDesktopOnly": false
+}
