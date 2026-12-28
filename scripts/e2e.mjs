@@ -1,8 +1,8 @@
 import { loadSrc } from '../test/compile.mjs'
+import { fetchTransport } from '../test/helpers.mjs'
 
 const { createMcpClient } = await loadSrc('mcp')
 const { formatVerdictBlock, stripVerdictBlock } = await loadSrc('format')
-const { fetchTransport } = await loadSrc('http')
 const { DEFAULT_ENDPOINT } = await loadSrc('constants')
 
 const notes = [

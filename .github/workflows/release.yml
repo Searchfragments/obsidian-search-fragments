@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   release:
@@ -24,11 +26,30 @@ jobs:
           npm ci
           npm run build
 
+      - name: Attest release assets
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
+
       - name: Create release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           tag="${GITHUB_REF#refs/tags/}"
+          notes_file="$(mktemp)"
+          awk -v tag="$tag" '
+            $0 ~ "^## " tag "$" {flag=1; next}
+            $0 ~ "^## " {flag=0}
+            flag {print}
+          ' CHANGELOG.md > "$notes_file"
+          if [ ! -s "$notes_file" ]; then
+            echo "Release notes for $tag are empty"
+            exit 1
+          fi
           gh release create "$tag" \
             --title="$tag" \
+            --notes-file "$notes_file" \
             main.js manifest.json styles.css

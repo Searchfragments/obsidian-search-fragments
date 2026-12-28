@@ -51,3 +51,24 @@ export function recorder(handler) {
   }
   return { calls, fetchImpl }
 }
+
+export function fetchTransport(fetchImpl) {
+  return async (url, init) => {
+    const res = await fetchImpl(url, {
+      method: init.method,
+      headers: init.headers,
+      body: init.body,
+    })
+    return {
+      status: res.status,
+      headers: {
+        get(name) {
+          return res.headers.get(name)
+        },
+      },
+      async text() {
+        return res.text()
+      },
+    }
+  }
+}

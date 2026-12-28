@@ -1,3 +1,5 @@
+import { asString, isRecord } from './parse'
+
 const LABEL: Record<string, string> = {
   supported: 'Found',
   ORIGIN_OF_TRUTH: 'Found',
@@ -9,6 +11,12 @@ const LABEL: Record<string, string> = {
   NOT_REACHABLE: 'Not reachable',
 }
 
+export type ScanEvidence = {
+  title?: string
+  url?: string
+  quote?: string
+}
+
 export type ScanElement = {
   status?: string
   verdict?: string | null
@@ -18,7 +26,42 @@ export type ScanElement = {
   stated_limits?: string
   message?: string
   basis?: string
-  evidence?: Array<{ title?: string; url?: string; quote?: string }>
+  evidence?: ScanEvidence[]
+}
+
+function asScanEvidence(value: unknown): ScanEvidence | null {
+  if (!isRecord(value)) return null
+  return {
+    title: asString(value.title),
+    url: asString(value.url),
+    quote: asString(value.quote),
+  }
+}
+
+export function asScanElement(value: unknown): ScanElement | null {
+  if (!isRecord(value)) return null
+  const evidence = Array.isArray(value.evidence)
+    ? value.evidence.map(asScanEvidence).filter((item): item is ScanEvidence => item !== null)
+    : undefined
+  const verdict =
+    value.verdict === null ? null : asString(value.verdict) === undefined ? undefined : asString(value.verdict)
+  const servedLabel =
+    value.served_label === null
+      ? null
+      : asString(value.served_label) === undefined
+        ? undefined
+        : asString(value.served_label)
+  return {
+    status: asString(value.status),
+    verdict,
+    served_label: servedLabel,
+    text: asString(value.text),
+    kind: asString(value.kind),
+    stated_limits: asString(value.stated_limits),
+    message: asString(value.message),
+    basis: asString(value.basis),
+    evidence,
+  }
 }
 
 export type MappedSource = {

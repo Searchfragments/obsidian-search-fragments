@@ -1,7 +1,7 @@
-export const VERSION = '1.0.0'
+export const VERSION = '1.0.1'
 export const CLIENT_NAME = 'search-fragments-obsidian'
 export const USER_AGENT =
-  'search-fragments-obsidian/1.0.0 (+https://github.com/Searchfragments/obsidian-search-fragments)'
+  'search-fragments-obsidian/1.0.1 (+https://github.com/Searchfragments/obsidian-search-fragments)'
 export const DEFAULT_ENDPOINT = 'https://searchfragments.com/api/mcp'
 export const PROTOCOL_VERSION = '2025-03-26'
 export const PAGE = 25
