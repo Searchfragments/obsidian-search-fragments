@@ -1,5 +1,7 @@
 # Search Fragments
 
+[![GitHub stars](https://img.shields.io/github/stars/Searchfragments/obsidian-search-fragments?style=social)](https://github.com/Searchfragments/obsidian-search-fragments/stargazers) [![Free at searchfragments.com](https://img.shields.io/badge/free-searchfragments.com-2f6fed)](https://searchfragments.com)
+
 Cross-check Markdown notes and second-brain pages against every AI and primary source. Each point comes back **Found**, **Leads**, **Contradicted**, or **Not reachable**, with sources.
 
 This plugin checks the active note, or Markdown notes changed since the last check, and writes a verdict block at the bottom of each checked note.
@@ -35,6 +37,8 @@ The check then stops.
 Note text is sent to `searchfragments.com` for checking; document text is not stored in the logs. This plugin includes no tracking or analytics.
 
 **Check changed notes** lists vault files with `vault.getMarkdownFiles` to find notes changed since the last check. Only changed notes are sent, up to the batch cap.
+
+If Search Fragments saves you a search, a ⭐ on this repo helps other people find it.
 
 ## Support
 
