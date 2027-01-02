@@ -1,6 +1,6 @@
 # Search Fragments
 
-[![GitHub stars](https://img.shields.io/github/stars/Searchfragments/obsidian-search-fragments?style=social)](https://github.com/Searchfragments/obsidian-search-fragments/stargazers) [![Free at searchfragments.com](https://img.shields.io/badge/free-searchfragments.com-2f6fed)](https://searchfragments.com)
+[![Free at searchfragments.com](https://img.shields.io/badge/free-searchfragments.com-2f6fed)](https://searchfragments.com)
 
 Cross-check Markdown notes and second-brain pages against every AI and primary source. Each point comes back **Found**, **Leads**, **Contradicted**, or **Not reachable**, with sources.
 
